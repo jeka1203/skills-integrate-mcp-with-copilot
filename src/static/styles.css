@@ -30,24 +30,34 @@ header h1 {
 
 main {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 30px;
-  justify-content: center;
+  align-items: center;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   main {
-    grid-template-columns: 2fr 1fr;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  #signup-container {
+    order: 1;
+    max-width: 350px;
+  }
+  #activities-container {
+    order: 2;
+    max-width: 700px;
   }
 }
 
-section {
   background-color: white;
   padding: 20px;
   border-radius: 5px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   width: 100%;
-  max-width: 500px;
+  max-width: 700px;
+  margin-bottom: 20px;
 }
 
 section h3 {
@@ -57,17 +67,39 @@ section h3 {
   color: #1a237e;
 }
 
+
+/* Verbesserte Karten für Aktivitäten */
 .activity-card {
-  margin-bottom: 15px;
-  padding: 15px;
-  border: 1px solid #ddd;
+  background-color: #e8eaf6;
   border-radius: 5px;
-  background-color: #f9f9f9;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(26, 35, 126, 0.08);
+  border-left: 5px solid #1a237e;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .activity-card h4 {
-  margin-bottom: 10px;
-  color: #0066cc;
+  margin-bottom: 8px;
+  color: #1a237e;
+}
+
+.register-btn {
+  align-self: flex-end;
+  background-color: #43a047;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 8px 16px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 10px;
+}
+.register-btn:hover {
+  background-color: #388e3c;
 }
 
 .activity-card p {
